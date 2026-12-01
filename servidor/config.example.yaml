@@ -1,0 +1,56 @@
+# Copie para config.yaml e preencha. O config.yaml está no .gitignore.
+
+esp:
+  url: "http://rega.local"        # ou o IP da placa, ex: http://192.168.0.50
+  intervalo_s: 5                   # a cada quantos segundos consulta /api/status
+
+local:                             # onde estão as plantas (para o clima)
+  latitude: -23.55                 # São Paulo como exemplo: troque pela sua
+  longitude: -46.63
+  fuso: "America/Sao_Paulo"
+
+clima:
+  ativo: true
+  intervalo_min: 60                # busca a previsão e envia a ET0 para a placa
+
+telegram:                          # o serviço só ENVIA (fotos/alertas); quem responde aos comandos é a placa
+  token: ""                        # mesmo token do secrets.h
+  chat_id: ""
+  foto_a_cada_rega: true
+  video_a_cada_rega: false         # vídeos podem ser grandes para o celular
+
+camera:
+  ativo: true
+  rtsp: "rtsp://usuario:senha@192.168.0.60:554/stream1"   # veja o manual da sua câmera
+  segundos_extra: 20               # grava a rega + N s depois
+  fotos_horas: [9, 13, 17]         # 3 fotos por dia (hora local). Evite sol direto: ele engana a análise de cor
+  foto_saude_hora: 13              # destas, qual é usada para a análise de saúde e vai para o Telegram
+
+# Região de cada vaso na imagem da câmera, em frações da imagem: [x, y, largura, altura]
+# (0,0 = canto superior esquerdo). Cubra só as FOLHAS: vaso de barro, floreira e parede atrapalham a análise.
+# Rode "python -m rega.principal regioes" para salvar uma foto com as regiões desenhadas.
+# Valores de exemplo para a câmera de frente para o canto: floreira à esquerda, lyrata no meio, floreira à direita.
+regioes:
+  - nome: "Floreira 1"
+    caixa: [0.00, 0.05, 0.38, 0.75]
+  - nome: "Vaso lyrata"
+    caixa: [0.36, 0.38, 0.30, 0.25]
+  - nome: "Floreira 2"
+    caixa: [0.60, 0.12, 0.40, 0.70]
+
+saude:
+  queda_verde_alerta: 0.20         # alerta se a área verde cair 20 % em relação à semana de aprendizado
+  aumento_amarelo_alerta: 0.05     # ou se a área amarela/marrom subir 5 pontos percentuais
+  dias_confirmacao: 2              # precisa repetir N dias seguidos (evita alarme por luz diferente)
+
+drive:                             # cópia das fotos numa pasta do Google Drive (para um projeto do Claude analisar)
+  ativo: false
+  destino: "gdrive:Rega de ferias/fotos"   # "gdrive" = nome do remoto criado no "rclone config"
+
+visao:
+  claude_ativo: false              # true = manda a foto diária para o Claude avaliar (precisa de ANTHROPIC_API_KEY)
+  modelo: "claude-opus-5-5"
+
+historico_min: 60                  # de quanto em quanto tempo grava umidade + clima em dados/historico.csv
+
+dados: "./dados"                   # pasta onde ficam CSVs, fotos e vídeos

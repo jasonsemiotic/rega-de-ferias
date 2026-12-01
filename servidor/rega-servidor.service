@@ -1,0 +1,20 @@
+# Para o serviço subir sozinho no Raspberry Pi (systemd):
+#   sudo cp rega-servidor.service /etc/systemd/system/
+#   sudo systemctl enable --now rega-servidor
+#   journalctl -u rega-servidor -f      # ver o que está acontecendo
+[Unit]
+Description=Rega automatica - servico companheiro (clima, camera, saude)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/Rega-automatica-Arduino/servidor
+ExecStart=/home/pi/Rega-automatica-Arduino/servidor/.venv/bin/python -m rega.principal
+Restart=always
+RestartSec=30
+# Descomente se usar a avaliação pelo Claude:
+# Environment=ANTHROPIC_API_KEY=sua-chave
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+requests>=2.31
+PyYAML>=6.0
+numpy>=1.24
+Pillow>=10.0
+# opcional: análise das fotos pelo Claude (visao.claude_ativo: true)
+anthropic>=0.70

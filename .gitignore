@@ -1,0 +1,10 @@
+RegaAutomatica/secrets.h
+.pio/
+.vscode/
+servidor/config.yaml
+servidor/dados/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+rclone.conf
